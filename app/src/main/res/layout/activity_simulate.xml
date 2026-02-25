@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1B5E20">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <!-- Title row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="12dp">
+
+            <Button
+                android:id="@+id/backBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="◀ Game"
+                android:textSize="13sp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#37474F"
+                android:layout_marginEnd="10dp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="📊 Strategy Simulator"
+                android:textColor="#FFD700"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Parameters card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#40000000"
+            android:padding="10dp"
+            android:layout_marginBottom="10dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Simulation Parameters"
+                android:textColor="#FFD700"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <!-- Bankroll -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="6dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="Starting Bankroll ($):"
+                    android:textColor="#FFFFFF" android:textSize="13sp" />
+                <EditText android:id="@+id/bankrollInput" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:inputType="numberDecimal" android:hint="1000"
+                    android:text="1000"
+                    android:textColor="#FFFFFF" android:textColorHint="#78909C"
+                    android:background="#40FFFFFF" android:padding="4dp" />
+            </LinearLayout>
+
+            <!-- Sessions -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="6dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="Number of Sessions:"
+                    android:textColor="#FFFFFF" android:textSize="13sp" />
+                <EditText android:id="@+id/sessionsInput" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:inputType="number" android:hint="300"
+                    android:text="300"
+                    android:textColor="#FFFFFF" android:textColorHint="#78909C"
+                    android:background="#40FFFFFF" android:padding="4dp" />
+            </LinearLayout>
+
+            <!-- Rounds per session -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="6dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="Rounds per Session:"
+                    android:textColor="#FFFFFF" android:textSize="13sp" />
+                <EditText android:id="@+id/roundsInput" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:inputType="number" android:hint="30"
+                    android:text="30"
+                    android:textColor="#FFFFFF" android:textColorHint="#78909C"
+                    android:background="#40FFFFFF" android:padding="4dp" />
+            </LinearLayout>
+
+            <!-- Target range -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="4dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="0.8" android:text="Target range (%):"
+                    android:textColor="#FFFFFF" android:textSize="13sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Low:" android:textColor="#B0BEC5" android:textSize="13sp"
+                    android:layout_marginEnd="4dp" />
+                <EditText android:id="@+id/lowerBoundInput" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="0.6"
+                    android:inputType="numberSigned" android:hint="-5"
+                    android:text="-5"
+                    android:textColor="#FFFFFF" android:textColorHint="#78909C"
+                    android:background="#40FFFFFF" android:padding="4dp"
+                    android:layout_marginEnd="8dp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="High:" android:textColor="#B0BEC5" android:textSize="13sp"
+                    android:layout_marginEnd="4dp" />
+                <EditText android:id="@+id/upperBoundInput" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="0.6"
+                    android:inputType="numberSigned" android:hint="5"
+                    android:text="5"
+                    android:textColor="#FFFFFF" android:textColorHint="#78909C"
+                    android:background="#40FFFFFF" android:padding="4dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Bet settings -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#40000000"
+            android:padding="10dp"
+            android:layout_marginBottom="10dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Bet Configuration"
+                android:textColor="#FFD700"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <!-- Don't Pass -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="8dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="Don't Pass Bet ($):"
+                    android:textColor="#FFFFFF" android:textSize="13sp" />
+                <EditText android:id="@+id/dontPassInput" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:inputType="numberDecimal" android:hint="0"
+                    android:textColor="#FFFFFF" android:textColorHint="#78909C"
+                    android:background="#40FFFFFF" android:padding="4dp" />
+            </LinearLayout>
+
+            <!-- Place numbers for optimization -->
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Place numbers for optimization:"
+                android:textColor="#90CAF9" android:textSize="13sp"
+                android:layout_marginBottom="4dp" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="10dp">
+                <CheckBox android:id="@+id/placeCheck4"  android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:text="4" android:textColor="#FFFFFF" android:checked="true" />
+                <CheckBox android:id="@+id/placeCheck5"  android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:text="5" android:textColor="#FFFFFF" android:checked="true" />
+                <CheckBox android:id="@+id/placeCheck6"  android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:text="6" android:textColor="#FFFFFF" android:checked="true" />
+                <CheckBox android:id="@+id/placeCheck8"  android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:text="8" android:textColor="#FFFFFF" android:checked="true" />
+                <CheckBox android:id="@+id/placeCheck9"  android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:text="9" android:textColor="#FFFFFF" android:checked="true" />
+                <CheckBox android:id="@+id/placeCheck10" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:text="10" android:textColor="#FFFFFF" android:checked="true" />
+            </LinearLayout>
+
+            <!-- Manual place bet amounts -->
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Manual place bet amounts (for Run Manual):"
+                android:textColor="#90CAF9" android:textSize="13sp"
+                android:layout_marginBottom="4dp" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="4dp">
+                <TextView android:layout_width="30dp" android:layout_height="wrap_content"
+                    android:text="4:" android:textColor="#FFFFFF" />
+                <EditText android:id="@+id/placeInput4" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:inputType="numberDecimal" android:hint="0"
+                    android:textColor="#FFFFFF" android:textColorHint="#78909C"
+                    android:background="#40FFFFFF" android:padding="4dp"
+                    android:layout_marginEnd="6dp" />
+                <TextView android:layout_width="30dp" android:layout_height="wrap_content"
+                    android:text="5:" android:textColor="#FFFFFF" />
+                <EditText android:id="@+id/placeInput5" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:inputType="numberDecimal" android:hint="0"
+                    android:textColor="#FFFFFF" android:textColorHint="#78909C"
+                    android:background="#40FFFFFF" android:padding="4dp"
+                    android:layout_marginEnd="6dp" />
+                <TextView android:layout_width="30dp" android:layout_height="wrap_content"
+                    android:text="6:" android:textColor="#FFFFFF" />
+                <EditText android:id="@+id/placeInput6" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:inputType="numberDecimal" android:hint="0"
+                    android:textColor="#FFFFFF" android:textColorHint="#78909C"
+                    android:background="#40FFFFFF" android:padding="4dp" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView android:layout_width="30dp" android:layout_height="wrap_content"
+                    android:text="8:" android:textColor="#FFFFFF" />
+                <EditText android:id="@+id/placeInput8" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:inputType="numberDecimal" android:hint="0"
+                    android:textColor="#FFFFFF" android:textColorHint="#78909C"
+                    android:background="#40FFFFFF" android:padding="4dp"
+                    android:layout_marginEnd="6dp" />
+                <TextView android:layout_width="30dp" android:layout_height="wrap_content"
+                    android:text="9:" android:textColor="#FFFFFF" />
+                <EditText android:id="@+id/placeInput9" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:inputType="numberDecimal" android:hint="0"
+                    android:textColor="#FFFFFF" android:textColorHint="#78909C"
+                    android:background="#40FFFFFF" android:padding="4dp"
+                    android:layout_marginEnd="6dp" />
+                <TextView android:layout_width="30dp" android:layout_height="wrap_content"
+                    android:text="10:" android:textColor="#FFFFFF" />
+                <EditText android:id="@+id/placeInput10" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_weight="1"
+                    android:inputType="numberDecimal" android:hint="0"
+                    android:textColor="#FFFFFF" android:textColorHint="#78909C"
+                    android:background="#40FFFFFF" android:padding="4dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Action buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="10dp">
+
+            <Button
+                android:id="@+id/runManualBtn"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:text="▶ Run Manual"
+                android:textSize="13sp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#1565C0"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/optimizeBtn"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_weight="1"
+                android:text="🔍 Optimize Strategy"
+                android:textSize="13sp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#E65100" />
+        </LinearLayout>
+
+        <!-- Progress -->
+        <ProgressBar
+            android:id="@+id/progressBar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:id="@+id/progressText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textColor="#B0BEC5"
+            android:textSize="12sp"
+            android:visibility="gone"
+            android:layout_marginBottom="8dp" />
+
+        <!-- Results -->
+        <TextView
+            android:id="@+id/statsText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Results will appear here after running."
+            android:textColor="#90A4AE"
+            android:textSize="12sp"
+            android:typeface="monospace"
+            android:background="#40000000"
+            android:padding="10dp"
+            android:layout_marginBottom="16dp" />
+
+    </LinearLayout>
+</ScrollView>

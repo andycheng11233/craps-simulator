@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#1B5E20</color>
+    <color name="primaryDark">#0A3D11</color>
+    <color name="accent">#FFD700</color>
+    <color name="pass_green">#2E7D32</color>
+    <color name="dont_pass_red">#C62828</color>
+    <color name="place_blue">#1565C0</color>
+    <color name="active_bet">#FF8F00</color>
+    <color name="chip_bg">#455A64</color>
+    <color name="roll_btn">#E65100</color>
+</resources>
